@@ -1,0 +1,82 @@
+<!-- Componente listado: Bootstrap + *ngFor + formulario con # + función TypeScript -->
+
+<div class="card shadow-sm">
+  <div class="card-header bg-success text-white">
+    <!-- Interpolación {{ }} con variable TypeScript -->
+    <h4 class="mb-0">{{ tituloListado }}</h4>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Formulario HTML con variables de plantilla Angular (#) -->
+    <form class="mb-4">
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Nombre del producto</label>
+          <!-- Variable de plantilla #nombreInput -->
+          <input type="text"
+                 class="form-control"
+                 placeholder="Ej: Laptop"
+                 #nombreInput>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Descripción</label>
+          <!-- Variable de plantilla #descInput -->
+          <input type="text"
+                 class="form-control"
+                 placeholder="Ej: 16GB RAM"
+                 #descInput>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Precio ($)</label>
+          <!-- Variable de plantilla #precioInput -->
+          <input type="number"
+                 class="form-control"
+                 placeholder="Ej: 299"
+                 #precioInput>
+        </div>
+
+        <div class="col-md-1 d-flex align-items-end">
+          <!-- Al hacer click en submit se invoca la función agregarProducto del componente TypeScript -->
+          <!-- Se pasan las variables de plantilla # como argumentos -->
+          <button type="button"
+                  class="btn btn-success w-100"
+                  (click)="agregarProducto(nombreInput, descInput, precioInput)">
+            <strong>+</strong>
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+    <!-- Total de productos con {{ }} -->
+    <p class="text-muted">
+      Total de productos: <strong>{{ productos.length }}</strong>
+    </p>
+
+    <!-- UL con LI y directiva *ngFor iterando sobre el array de productos -->
+    <ul class="list-group">
+      <li class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let producto of productos">
+        <div>
+          <!-- {{ }} para mostrar datos de cada objeto del array -->
+          <strong>{{ producto.nombre }}</strong>
+          <br>
+          <small class="text-muted">{{ producto.descripcion }}</small>
+        </div>
+        <span class="badge bg-primary rounded-pill">
+          ${{ producto.precio }}
+        </span>
+      </li>
+    </ul>
+
+    <!-- Mensaje si el array está vacío -->
+    <p *ngIf="productos.length === 0" class="text-center text-muted mt-3">
+      No hay productos. ¡Agrega el primero!
+    </p>
+
+  </div>
+</div>

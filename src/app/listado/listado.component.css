@@ -1,0 +1,8 @@
+/* Estilos del componente listado */
+.list-group-item {
+  transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f0f9f0;
+}
